@@ -459,7 +459,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
         <p class="variant-work-id">Work ID: RE-011336</p>
       </a>
 
-      <a class="variant-item variant-link" href="../../images/Paintings/Warholesque/Warholesque-Marilyn-Frontal-var-15a.jpg" data-title="Variant 15 - RE-011337">
+      <a class="variant-item variant-link" href="Warholesque-Marilyn-Frontal-Variant-15.html" data-detail="true" data-title="Variant 15 - RE-011337">
         <img src="../../images/Paintings/Warholesque/Warholesque-Marilyn-Frontal-var-15a.jpg" alt="Marilyn Frontal - Variant 15 - RE-011337" loading="lazy" />
         <p class="variant-title">Variant 15</p>
         <p class="variant-work-id">Work ID: RE-011337</p>
@@ -562,7 +562,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 
  document.addEventListener("click", (e) => {
  const link = e.target.closest(".variant-link");
- if (link) {
+ if (link && !link.hasAttribute("data-detail")) {
  e.preventDefault();
  openLightbox(link.href, link.dataset.title, link.querySelector("img")?.alt);
  return;
