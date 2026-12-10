@@ -778,7 +778,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 <p class="variant-title">Variant 85</p>
 <p class="variant-work-id">Work ID: RE-011301</p>
 </a>
-<a class="variant-item variant-link" data-title="Variant 86 - RE-011302" href="../../images/Paintings/Warholesque/Warholesque-Marilyn-Three-Quarters-var-86a.jpg">
+<a class="variant-item variant-link" data-detail="true" data-title="Variant 86 - RE-011302" href="Warholesque-Marilyn-Three-Quarters-Variant-86.html">
 <img alt="Marilyn Three Quarters - Variant 86 - RE-011302" loading="lazy" src="../../images/Paintings/Warholesque/Warholesque-Marilyn-Three-Quarters-var-86a.jpg"/>
 <p class="variant-title">Variant 86</p>
 <p class="variant-work-id">Work ID: RE-011302</p>
@@ -940,7 +940,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 
  document.addEventListener("click", (e) => {
  const link = e.target.closest(".variant-link");
- if (link) {
+ if (link && !link.hasAttribute("data-detail")) {
  e.preventDefault();
  openLightbox(link.href, link.dataset.title, link.querySelector("img")?.alt);
  return;
