@@ -243,55 +243,32 @@
 </style>
 <style>
 /* WARHOLESQUE FINAL-ROW CENTERING - START */
-/* Preserve the established grid/card sizing; center only an incomplete final row. */
+/* Double-track grid: exact original peer-card width and gap; center incomplete final rows without transforms. */
 @media (min-width: 1094px) {
-  .variant-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .variant-grid { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; }
+  .variant-grid > .variant-item { grid-column: span 2; }
+  .variant-grid > .variant-item:nth-last-child(1):nth-child(5n + 1) { grid-column: 5 / span 2; }
+  .variant-grid > .variant-item:nth-last-child(2):nth-child(5n + 1) { grid-column: 4 / span 2; }
+  .variant-grid > .variant-item:nth-last-child(3):nth-child(5n + 1) { grid-column: 3 / span 2; }
+  .variant-grid > .variant-item:nth-last-child(4):nth-child(5n + 1) { grid-column: 2 / span 2; }
 }
 @media (min-width: 878px) and (max-width: 1093px) {
-  .variant-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .variant-grid { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
+  .variant-grid > .variant-item { grid-column: span 2; }
+  .variant-grid > .variant-item:nth-last-child(1):nth-child(4n + 1) { grid-column: 4 / span 2; }
+  .variant-grid > .variant-item:nth-last-child(2):nth-child(4n + 1) { grid-column: 3 / span 2; }
+  .variant-grid > .variant-item:nth-last-child(3):nth-child(4n + 1) { grid-column: 2 / span 2; }
 }
 @media (min-width: 721px) and (max-width: 877px) {
-  .variant-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .variant-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .variant-grid > .variant-item { grid-column: span 2; }
+  .variant-grid > .variant-item:nth-last-child(1):nth-child(3n + 1) { grid-column: 3 / span 2; }
+  .variant-grid > .variant-item:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
 }
-
-/* Desktop/wide: five columns. */
-@media (min-width: 1094px) {
-  .variant-grid > .variant-item:last-child:nth-child(5n + 1) { grid-column: 3; }
-  .variant-grid > .variant-item:nth-last-child(2):nth-child(5n + 1) { grid-column: 3 / span 1; transform: translateX(calc(-50% - 13px)); }
-  .variant-grid > .variant-item:nth-last-child(1):nth-child(5n + 2) { grid-column: 4 / span 1; transform: translateX(calc(-50% - 13px)); }
-  .variant-grid > .variant-item:nth-last-child(3):nth-child(5n + 1) { grid-column: 2; }
-  .variant-grid > .variant-item:nth-last-child(2):nth-child(5n + 2) { grid-column: 3; }
-  .variant-grid > .variant-item:nth-last-child(1):nth-child(5n + 3) { grid-column: 4; }
-  .variant-grid > .variant-item:nth-last-child(4):nth-child(5n + 1) { grid-column: 1; transform: translateX(50%); }
-  .variant-grid > .variant-item:nth-last-child(3):nth-child(5n + 2) { transform: translateX(50%); }
-  .variant-grid > .variant-item:nth-last-child(2):nth-child(5n + 3) { transform: translateX(50%); }
-  .variant-grid > .variant-item:nth-last-child(1):nth-child(5n + 4) { transform: translateX(50%); }
-}
-
-/* Medium desktop: four columns. */
-@media (min-width: 878px) and (max-width: 1093px) {
-  .variant-grid > .variant-item:last-child:nth-child(4n + 1) { grid-column: 2 / span 2; width: calc(50% - 13px) !important; justify-self: center; }
-  .variant-grid > .variant-item:nth-last-child(2):nth-child(4n + 1) { grid-column: 2; transform: translateX(-50%); }
-  .variant-grid > .variant-item:nth-last-child(1):nth-child(4n + 2) { grid-column: 3; transform: translateX(50%); }
-  .variant-grid > .variant-item:nth-last-child(3):nth-child(4n + 1) { grid-column: 1; transform: translateX(50%); }
-  .variant-grid > .variant-item:nth-last-child(2):nth-child(4n + 2) { transform: translateX(50%); }
-  .variant-grid > .variant-item:nth-last-child(1):nth-child(4n + 3) { transform: translateX(50%); }
-}
-
-/* Narrow desktop/tablet above the existing two-column breakpoint: three columns. */
-@media (min-width: 721px) and (max-width: 877px) {
-  .variant-grid > .variant-item:last-child:nth-child(3n + 1) { grid-column: 2; }
-  .variant-grid > .variant-item:nth-last-child(2):nth-child(3n + 1) { grid-column: 1; transform: translateX(50%); }
-  .variant-grid > .variant-item:nth-last-child(1):nth-child(3n + 2) { grid-column: 2; transform: translateX(50%); }
-}
-
-/* Existing mobile layout is two columns; center a single leftover card. */
 @media (min-width: 421px) and (max-width: 720px) {
-  .variant-grid > .variant-item:last-child:nth-child(odd) {
-    grid-column: 1 / span 2;
-    width: calc(50% - 9px) !important;
-    justify-self: center;
-  }
+  .variant-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .variant-grid > .variant-item { grid-column: span 2; }
+  .variant-grid > .variant-item:nth-last-child(1):nth-child(2n + 1) { grid-column: 2 / span 2; }
 }
 /* WARHOLESQUE FINAL-ROW CENTERING - END */
 </style>
@@ -343,11 +320,11 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 <li><strong>Date:</strong> 2005</li>
 <li><strong>Medium:</strong> Silkscreen ink on canvas</li>
 <li><strong>Dimensions:</strong> 24 × 24 inches</li>
-<li><strong>Notes:</strong> 37 colorway variants documented to date.</li>
+<li><strong>Notes:</strong> 39 colorway variants documented to date.</li>
 </ul>
 </main>
 <!-- VARIANTS -->
-<section class="panel" data-role="exhibitions"><h2>Exhibitions</h2><p><a href="https://ronenglish-archive.github.io/ron-english-exhibitions/exhibitions/solo/2000s-solo-shows/opera-pop-psychology-2006.html" rel="noopener noreferrer" target="_blank"><em>Pop Psychology</em></a>, Opera Gallery, New York, New York, USA, 2006. Specific exhibited variants have not been identified.</p><p><a href="https://ronenglish-archive.github.io/ron-english-exhibitions/exhibitions/solo/2000s-solo-shows/elms-lesters-lazarus-rising-2009.html" rel="noopener noreferrer" target="_blank"><em>Lazarus Rising</em></a>, Elms Lesters Painting Rooms, London, United Kingdom, May 8 – June 6, 2009. Specific exhibited variants have not been identified.</p></section><section class="variant-wrap">
+<section class="panel" data-role="exhibitions"><h2>Exhibitions</h2><p><a href="https://ronenglish-archive.github.io/ron-english-exhibitions/exhibitions/solo/2000s-solo-shows/opera-pop-psychology-2006.html" rel="noopener noreferrer" target="_blank"><em>Pop Psychology</em></a>, Opera Gallery, New York, New York, USA, 2006. Specific exhibited variants have not been identified.</p><p><a href="https://ronenglish-archive.github.io/ron-english-exhibitions/exhibitions/solo/2000s-solo-shows/elms-lesters-lazarus-rising-2009.html" rel="noopener noreferrer" target="_blank"><em>Lazarus Rising</em></a>, Elms Lesters Painting Rooms, London, United Kingdom, May 8 – June 6, 2009. Specific exhibited variants have not been identified.</p><p><a href="https://ronenglish-archive.github.io/ron-english-exhibitions/exhibitions/group/2010-2014-group-exhibitions/varnish-vault-2011.html" rel="noopener noreferrer" target="_blank"><em>The Varnish Vault</em></a>, Varnish Fine Art, August 17 – September 17, 2011. Exhibited variants: 14, 38, 39.</p></section><section class="variant-wrap">
 <h2 style="text-align:center; margin: 0 0 18px 0;">Variants</h2>
 <div aria-label="Young Andy variants" class="variant-grid">
 <a class="variant-item variant-link" data-title="Variant 1 - RE-001775" href="../../images/Paintings/Warholesque/Warholesque-Young-Andy-var-01a.jpg">
@@ -415,7 +392,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 <p class="variant-title">Variant 13</p>
 <p class="variant-work-id">Work ID: RE-011045</p>
 </a>
-<a class="variant-item variant-link" data-title="Variant 14 - RE-011046" href="../../images/Paintings/Warholesque/Warholesque-Young-Andy-var-14a.jpg">
+<a class="variant-item variant-link" data-detail="true" data-title="Variant 14 - RE-011046" href="Warholesque-Young-Andy-Variant-14.html">
 <img alt="Young Andy - Variant 14 - RE-011046" loading="lazy" src="../../images/Paintings/Warholesque/Warholesque-Young-Andy-var-14a.jpg"/>
 <p class="variant-title">Variant 14</p>
 <p class="variant-work-id">Work ID: RE-011046</p>
@@ -535,6 +512,8 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 <p class="variant-title">Variant 37</p>
 <p class="variant-work-id">Work ID: RE-011069</p>
 </a>
+<a class="variant-item variant-link" data-detail="true" data-title="Variant 38 - RE-017774" href="Warholesque-Young-Andy-Variant-38.html"><img alt="Young Andy - Variant 38 - RE-017774" loading="lazy" src="https://ronenglish-archive.github.io/ron-english-sketches-and-drawings-7/youngandyvar38.jpg"/><p class="variant-title">Variant 38</p><p class="variant-work-id">Work ID: RE-017774</p></a>
+<a class="variant-item variant-link" data-detail="true" data-title="Variant 39 - RE-017775" href="Warholesque-Young-Andy-Variant-39.html"><img alt="Young Andy - Variant 39 - RE-017775" loading="lazy" src="https://ronenglish-archive.github.io/ron-english-sketches-and-drawings-7/youngandyvar39.jpg"/><p class="variant-title">Variant 39</p><p class="variant-work-id">Work ID: RE-017775</p></a>
 </div>
 </section>
 <!-- SOURCE PAINTING -->
@@ -593,7 +572,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 
  document.addEventListener("click", (e) => {
  const link = e.target.closest(".variant-link");
- if (link) {
+ if (link && !link.hasAttribute("data-detail")) {
  e.preventDefault();
  openLightbox(link.href, link.dataset.title, link.querySelector("img")?.alt);
  return;

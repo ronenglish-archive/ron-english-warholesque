@@ -363,7 +363,8 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 </main>
 
   <!-- VARIANTS -->
-  <section class="variant-wrap">
+  <section class="panel" data-role="exhibitions" style="text-align:center;"><h2>Exhibitions</h2><p><a href="https://ronenglish-archive.github.io/ron-english-exhibitions/exhibitions/group/2010-2014-group-exhibitions/street-art-show-opera-gallery-london-2011.html" rel="noopener noreferrer" target="_blank"><em>The Street Art Show</em></a>, Opera Gallery, London, England, UK, June 17 – 30, 2011. Exhibited variant: 10.</p></section>
+<section class="variant-wrap">
     <h2 style="text-align:center; margin: 0 0 18px 0;">Variants</h2>
 
     <div class="variant-grid" aria-label="Splash Marilyn Mickeys variants">
@@ -422,11 +423,11 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
         <p class="variant-work-id">Work ID: RE-011175</p>
       </a>
 
-      <a class="variant-item variant-link" href="../../images/Paintings/Warholesque/Warholesque-Splash-Marilyn-Mickeys-var-10a.jpg" data-title="Variant 10 - RE-011176">
-        <img src="../../images/Paintings/Warholesque/Warholesque-Splash-Marilyn-Mickeys-var-10a.jpg" alt="Splash Marilyn Mickeys - Variant 10 - RE-011176" loading="lazy" />
-        <p class="variant-title">Variant 10</p>
-        <p class="variant-work-id">Work ID: RE-011176</p>
-      </a>
+      <a class="variant-item variant-link" data-detail="true" data-title="Variant 10 - RE-011176" href="Warholesque-Splash-Marilyn-Mickeys-Variant-10.html">
+<img alt="Splash Marilyn Mickeys - Variant 10 - RE-011176" loading="lazy" src="../../images/Paintings/Warholesque/Warholesque-Splash-Marilyn-Mickeys-var-10a.jpg"/>
+<p class="variant-title">Variant 10</p>
+<p class="variant-work-id">Work ID: RE-011176</p>
+</a>
 
       <a class="variant-item variant-link" href="../../images/Paintings/Warholesque/Warholesque-Splash-Marilyn-Mickeys-var-11a.jpg" data-title="Variant 11 - RE-011177">
         <img src="../../images/Paintings/Warholesque/Warholesque-Splash-Marilyn-Mickeys-var-11a.jpg" alt="Splash Marilyn Mickeys - Variant 11 - RE-011177" loading="lazy" />
@@ -561,7 +562,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 
  document.addEventListener("click", (e) => {
  const link = e.target.closest(".variant-link");
- if (link) {
+ if (link && !link.hasAttribute("data-detail")) {
  e.preventDefault();
  openLightbox(link.href, link.dataset.title, link.querySelector("img")?.alt);
  return;
