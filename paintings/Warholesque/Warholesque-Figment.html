@@ -310,7 +310,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
  <li><strong>Date:</strong> 2010</li>
  <li><strong>Medium:</strong> Silkscreen ink on canvas</li>
  <li><strong>Dimensions:</strong> 40 &times; 40 inches</li>
- <li><strong>Notes:</strong> 30 colorway variants documented to date.</li>
+ <li><strong>Notes:</strong> 31 colorway variants documented to date.</li>
  </ul>
 
 </main>
@@ -501,6 +501,12 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
         <p class="variant-work-id">Work ID: RE-011390</p>
       </a>
 
+      <a class="variant-item variant-link" data-detail="true" data-title="Variant 31 - RE-017778" href="Warholesque-Figment-Variant-31.html">
+        <img src="https://ronenglish-archive.github.io/ron-english-sketches-and-drawings-7/warholvariant%2031.jpg" alt="Figment - Variant 31 - RE-017778" loading="lazy" />
+        <p class="variant-title">Variant 31</p>
+        <p class="variant-work-id">Work ID: RE-017778</p>
+      </a>
+
     </div>
   </section>
 <!-- Lightbox UI -->
@@ -547,7 +553,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 
  document.addEventListener("click", (e) => {
  const link = e.target.closest(".variant-link");
- if (link) {
+ if (link && !link.hasAttribute("data-detail")) {
  e.preventDefault();
  openLightbox(link.href, link.dataset.title, link.querySelector("img")?.alt);
  return;
