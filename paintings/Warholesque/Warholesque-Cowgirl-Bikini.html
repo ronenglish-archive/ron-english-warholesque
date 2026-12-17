@@ -473,7 +473,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 <p class="variant-title">Variant 21</p>
 <p class="variant-work-id">Work ID: RE-011494</p>
 </a>
-<a class="variant-item variant-link" data-title="Variant 22 - RE-011495" href="../../images/Paintings/Warholesque/Warholesque-Cowgirl-Bikini-var-22a.jpg">
+<a class="variant-item variant-link" data-detail="1" data-title="Variant 22 - RE-011495" href="Warholesque-Cowgirl-Bikini-Variant-22.html" rel="noopener noreferrer" target="_blank">
 <img alt="Cowgirl Bikini - Variant 22 - RE-011495" loading="lazy" src="../../images/Paintings/Warholesque/Warholesque-Cowgirl-Bikini-var-22a.jpg"/>
 <p class="variant-title">Variant 22</p>
 <p class="variant-work-id">Work ID: RE-011495</p>
@@ -599,7 +599,7 @@ nav.sequence-nav.ron-bottom-prev-next-center > a.nav-pill.sequence-pill:focus-vi
 
  document.addEventListener("click", (e) => {
  const link = e.target.closest(".variant-link");
- if (link) {
+ if (link && !link.hasAttribute("data-detail")) {
  e.preventDefault();
  openLightbox(link.href, link.dataset.title, link.querySelector("img")?.alt);
  return;
